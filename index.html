@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equivariant Capital Management</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --text-color: #e0e0e0;
+            --accent-color: #4f46e5;
+            --dim-text: #a1a1aa;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.1rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--dim-text);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* The Rotating Sphere */
+        .stage {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 3rem auto;
+            perspective: 1000px;
+        }
+
+        .sphere {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: rotate 20s linear infinite;
+        }
+
+        .sphere::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(79, 70, 229, 0.4), rgba(0, 0, 0, 0));
+            box-shadow: inset 0 0 50px rgba(79, 70, 229, 0.2), 0 0 20px rgba(79, 70, 229, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Latitudinal and Longitudinal rings to show rotation */
+        .ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .ring:nth-child(1) { transform: rotateY(0deg); }
+        .ring:nth-child(2) { transform: rotateY(45deg); }
+        .ring:nth-child(3) { transform: rotateY(90deg); }
+        .ring:nth-child(4) { transform: rotateY(135deg); }
+        .ring:nth-child(5) { transform: rotateX(90deg); }
+
+        @keyframes rotate {
+            from { transform: rotateX(0deg) rotateY(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .description {
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            font-size: 0.95rem;
+            color: var(--dim-text);
+            line-height: 1.8;
+        }
+
+        .contact-link {
+            display: inline-block;
+            color: var(--accent-color);
+            text-decoration: none;
+            border: 1px solid var(--accent-color);
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.05rem;
+        }
+
+        .contact-link:hover {
+            background-color: var(--accent-color);
+            color: white;
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+        }
+
+        footer {
+            position: absolute;
+            bottom: 2rem;
+            font-size: 0.8rem;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="stage">
+            <div class="sphere">
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="ring"></div>
+            </div>
+        </div>
+
+        <h1>Equivariant Capital Management</h1>
+        <p class="tagline">Symmetry in Market Evolution</p>
+
+        <div class="description">
+            <p>
+                Our philosophy is rooted in mathematical equivariance. We believe that as global markets undergo continuous transformations, our strategies should adapt symmetrically—maintaining operational consistency and alpha generation regardless of the directional "rotation" of the macro environment.
+            </p>
+        </div>
+
+        <a href="mailto:chris@so3capital.com" class="contact-link">Contact Us</a>
+    </div>
+
+    <footer>
+        &copy; 2025 Equivariant Capital Management. All rights reserved.
+    </footer>
+
+</body>
+</html>
